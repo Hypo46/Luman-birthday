@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luman's Birthday Universe 🎮❤️</title>
+<meta name="description" content="A birthday surprise for Luman aka Aura.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="hearts"></div>
+
+<section id="welcome">
+  <h1>Hey, Luman! 👀</h1>
+  <p>Someone special has something to tell you...</p>
+  <button id="open" class="btn">Open Your Birthday Surprise 🎁</button>
+</section>
+
+<button id="music" class="music" aria-label="Play or pause music" hidden>🔇</button>
+
+<main id="app" hidden>
+  <header class="hero">
+    <p class="kicker">LEVEL UNLOCKED: NEW AGE</p>
+    <h2 class="big">HAPPY BIRTHDAY! 🎂</h2>
+    <h3 class="names">LUMAN AKA AURA<br>AKA LUMAN ZAYED ❤️</h3>
+    <p class="msg">To one of the greatest people I've met in college. You're not just a college buddy; you're my gaming partner, streaming companion, food partner, best friend, and a brother.</p>
+    <a href="#memories" class="btn ghost">Scroll for the memories ↓</a>
+  </header>
+
+  <section id="memories" class="wrap">
+    <h2 class="title rv">Our Friendship Memories</h2>
+    <p class="sub rv">Tap a card</p>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section class="wrap">
+    <h2 class="title rv">The Letter ✉️</h2>
+    <article class="letter rv">
+      <p class="rv">Bro, college life wouldn't have been the same without you. From gaming and streaming to music, movies, delicious food, and unlimited bakchodi, we've shared so many amazing moments.</p>
+      <p class="rv">You're one of the best friends I've made during my college journey. More than a friend, you're a brother.</p>
+      <p class="rv">Thank you for all the happiness, comfort, laughter, and memories.</p>
+      <p class="rv">No matter where life takes us, this friendship will always remain special.</p>
+      <p class="rv">Keep gaming, keep streaming, keep growing, and never stop being yourself.</p>
+      <p class="rv sign">Happy Birthday, brother! ❤️</p>
+    </article>
+  </section>
+
+  <section class="wrap">
+    <h2 class="title rv">Things I Never Said Out Loud 💜</h2>
+    <article class="letter heart rv">
+      <p class="rv">Look bro, I've never said this, but you are really special to me.</p>
+      <p class="rv">You were there for me when my friends let me down. When they betrayed me, you stood by me, took care of me, fed me, and even ordered food for me.</p>
+      <p class="rv">I still remember it. The first time you treated me was an Eat Club sandwich, and the second time, biryani.</p>
+      <figure class="ph food rv" data-i="4"><img src="assets/img/biryani.jpg" alt="The biryani" loading="lazy"><figcaption>The Biryani 🍗</figcaption></figure>
+      <p class="rv">You gave me comfort every single time. You taught me to love the greatest thing ever: games. And you brought Steam tools into my life.</p>
+      <p class="rv">Guys like me don't say this out loud, but I'm right here with you. Whatever chaos is going on in your relationships, in friendship you're a first-class, certified legend. Your relationship stays in its own place; our brotherhood and friendship stay in theirs.</p>
+      <p class="rv">Even after college, you'll stay in my memory for life.</p>
+      <p class="rv sign">Happy Birthday, bro. Stay happy, enjoy your life, and don't stress so much. Whatever is meant to be fine will be fine. 🫂</p>
+    </article>
+  </section>
+
+  <section class="wrap">
+    <h2 class="title rv">Photo Gallery 📸</h2>
+    <div class="gallery">
+      <figure class="ph rv" data-i="0"><img src="assets/img/portrait-1.jpg" alt="Luman, first portrait" loading="lazy"><figcaption>Aura Mode On</figcaption></figure>
+      <figure class="ph rv" data-i="1"><img src="assets/img/portrait-2.jpg" alt="Luman in a cream embroidered kurta" loading="lazy"><figcaption>Main Character</figcaption></figure>
+      <figure class="ph rv" data-i="2"><img src="assets/img/portrait-3.jpg" alt="Luman in a cream kurta under bamboo trees" loading="lazy"><figcaption>Royal Vibes</figcaption></figure>
+    </div>
+    <figure class="ph college rv" data-i="3"><img src="assets/img/college.jpg" alt="Our college building" loading="lazy"><figcaption>🏫 Where It All Began: our college</figcaption></figure>
+  </section>
+
+  <section class="wrap cakebox">
+    <h2 class="title rv">Make a Wish 🎂</h2>
+    <div class="cake" id="cake">
+      <div class="candles"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      <div class="l l1"></div><div class="l l2"></div><div class="l l3"></div>
+    </div>
+    <p id="wish" class="sub">Close your eyes, make a wish...</p>
+    <button id="blow" class="btn">Blow Out the Candles 💨</button>
+  </section>
+
+  <section class="wrap end">
+    <button id="more" class="btn big-btn">One More Thing, Brother ❤️</button>
+  </section>
+
+  <footer>Made with friendship, memories, and unlimited bakchodi.<br>From your college buddy and brother.</footer>
+</main>
+
+<section id="final" hidden>
+  <h2>FRIENDS BY CHANCE,<br>BROTHERS BY CHOICE. 🫂</h2>
+  <p>Happy Birthday, Luman!<br>Your friend is always here, brother. ❤️</p>
+  <button id="close-final" class="btn ghost">Back to the party 🎉</button>
+</section>
+
+<div id="lb" hidden>
+  <button class="x" aria-label="Close">✕</button>
+  <button class="nav prev" aria-label="Previous">‹</button>
+  <img alt="">
+  <button class="nav next" aria-label="Next">›</button>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
