@@ -118,7 +118,7 @@
   $('#close-final').onclick = () => { $('#final').hidden = true; };
 
   /* ---------- Lightbox ---------- */
-  const imgs = ['portrait-1', 'portrait-2', 'portrait-3', 'college', 'biryani'].map(n => `assets/img/${n}.jpg`);
+  const imgs = ['portrait-1', 'portrait-2', 'portrait-3', 'college', 'biryani', 'poster-1', 'poster-2'].map(n => `assets/img/${n}.jpg`);
   let cur = 0; const lb = $('#lb');
   const show = i => { cur = (i + imgs.length) % imgs.length; lb.querySelector('img').src = imgs[cur]; };
   $$('.ph').forEach(p => p.onclick = () => { show(+p.dataset.i); lb.hidden = false; });

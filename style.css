@@ -85,3 +85,5 @@ footer{text-align:center;padding:3rem 1rem 4rem;color:#a99bd8;font:600 1.5rem/1.
 #lb .x{top:16px;right:16px}.prev{left:10px}.next{right:10px}
 @media(max-width:600px){.ph img{height:340px}.card{height:180px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.posters{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;align-items:start}.posters .ph img{height:auto;object-position:center}
