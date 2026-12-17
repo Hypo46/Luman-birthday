@@ -54,7 +54,6 @@
       <p class="rv">Look bro, I've never said this, but you are really special to me.</p>
       <p class="rv">You were there for me when my friends let me down. When they betrayed me, you stood by me, took care of me, fed me, and even ordered food for me.</p>
       <p class="rv">I still remember it. The first time you treated me was an Eat Club sandwich, and the second time, biryani.</p>
-      <figure class="ph food rv" data-i="4"><img src="assets/img/biryani.jpg" alt="The biryani" loading="lazy"><figcaption>The Biryani 🍗</figcaption></figure>
       <p class="rv">You gave me comfort every single time. You taught me to love the greatest thing ever: games. And you brought Steam tools into my life.</p>
       <p class="rv">Guys like me don't say this out loud, but I'm right here with you. Whatever chaos is going on in your relationships, in friendship you're a first-class, certified legend. Your relationship stays in its own place; our brotherhood and friendship stay in theirs.</p>
       <p class="rv">Even after college, you'll stay in my memory for life.</p>
@@ -62,22 +61,17 @@
     </article>
   </section>
 
-  <section class="wrap">
-    <h2 class="title rv">Photo Gallery 📸</h2>
-    <div class="gallery">
-      <figure class="ph rv" data-i="0"><img src="assets/img/portrait-1.jpg" alt="Luman, first portrait" loading="lazy"><figcaption>Aura Mode On</figcaption></figure>
-      <figure class="ph rv" data-i="1"><img src="assets/img/portrait-2.jpg" alt="Luman in a cream embroidered kurta" loading="lazy"><figcaption>Main Character</figcaption></figure>
-      <figure class="ph rv" data-i="2"><img src="assets/img/portrait-3.jpg" alt="Luman in a cream kurta under bamboo trees" loading="lazy"><figcaption>Royal Vibes</figcaption></figure>
+  <section class="wrap" id="lane">
+    <h2 class="title rv">Memory Lane 🎞️</h2>
+    <p class="sub rv">Tap each photo to unlock its memory</p>
+    <div class="xp"><i id="xpbar"></i><span id="xptxt">0/9 memories unlocked</span></div>
+    <div class="slider" id="slider">
+      <button class="sn" id="sprev" aria-label="Previous">‹</button>
+      <div class="slide" id="slide"></div>
+      <button class="sn" id="snext" aria-label="Next">›</button>
     </div>
-    <figure class="ph college rv" data-i="3"><img src="assets/img/college.jpg" alt="Our college building" loading="lazy"><figcaption>🏫 Where It All Began: our college</figcaption></figure>
-  </section>
-
-  <section class="wrap">
-    <h2 class="title rv">The Poster Wall 🖼️</h2>
-    <div class="posters">
-      <figure class="ph rv" data-i="5"><img src="assets/img/poster-1.jpg" alt="Birthday poster for Luman aka Aura" loading="lazy"></figure>
-      <figure class="ph rv" data-i="6"><img src="assets/img/poster-2.jpg" alt="Birthday poster: Happy Birthday Luman aka Aura aka Luman Zayed" loading="lazy"></figure>
-    </div>
+    <div class="dots" id="dots"></div>
+    <p id="ach" class="ach" hidden>🏆 ACHIEVEMENT UNLOCKED: Brother for Life 🫂</p>
   </section>
 
   <section class="wrap cakebox">
@@ -105,10 +99,8 @@
 
 <div id="lb" hidden>
   <button class="x" aria-label="Close">✕</button>
-  <button class="nav prev" aria-label="Previous">‹</button>
   <img alt="">
-  <button class="nav next" aria-label="Next">›</button>
-</div>
+  </div>
 <script src="script.js"></script>
 </body>
 </html>

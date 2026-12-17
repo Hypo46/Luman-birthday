@@ -117,19 +117,58 @@
   $('#more').onclick = () => { $('#final').hidden = false; confetti(300); setTimeout(() => confetti(200), 600); };
   $('#close-final').onclick = () => { $('#final').hidden = true; };
 
+  /* ---------- Memory Lane slider ---------- */
+  const S = [
+    ['college', 'Where It All Began', 'Our college. Where strangers turned into friends, and friends turned into brothers.', '🏫', 'contain'],
+    ['portrait-1', 'Aura Mode: ON', 'The face behind every late-night game, every stream and every bakchodi session.', '😎'],
+    ['portrait-2', 'Kurta Vibes', 'Dressed up and aura maxed out. Main character energy, no cap.', '👑'],
+    ['sandwich', 'The Eat Club Sandwich', 'The first time you fed me. I still remember it like it was yesterday.', '🥪'],
+    ['biryani', 'The Biryani Memory', 'The second time you treated me. Some meals are never just food.', '🍗'],
+    ['steam', 'The Steam Tools Era', 'You brought Steam tools into my life and taught me to love games.', '🎮'],
+    ['portrait-3', 'Calm Under the Bamboo', 'Peaceful shot, easy smile. Pure good vibes, just like you.', '🌿'],
+    ['poster-1', 'The Aura Poster', 'Gaming, streaming, music, movies, food, bakchodi. The whole checklist on one poster.', '🎮', 'contain'],
+    ['poster-2', 'The Brotherhood Poster', 'From gaming and streaming to endless bakchodi: thank you for being my brother.', '🫂', 'contain']
+  ];
+  const sl = $('#slide'), dots = $('#dots'), done = new Set(); let k = 0;
+  dots.innerHTML = S.map((_, i) => `<button aria-label="Memory ${i + 1}"></button>`).join('');
+  [...dots.children].forEach((b, i) => b.onclick = () => go(i));
+  function draw() {
+    const [n, t, m, e, fit] = S[k], u = done.has(k);
+    sl.innerHTML = `<div class="frame ${u ? '' : 'locked'} ${fit || ''}" id="frame"><img src="assets/img/${n}.jpg" alt="${t}" onerror="this.parentNode.classList.add('miss')"><div class="emo">${e}</div><div class="lock"><span>🔒</span><small>TAP TO UNLOCK</small></div></div><div class="mem ${u ? '' : 'locked'}"><small>MEMORY ${k + 1}/${S.length}</small><h3>${t}</h3><p>${m}</p><button class="btn ghost" id="zoom">🔍 View big</button></div>`;
+    const fr = $('#frame');
+    fr.onclick = () => done.has(k) ? 0 : unlock(fr);
+    $('#zoom').onclick = () => {
+      if (!done.has(k)) return unlock(fr);
+      if (fr.classList.contains('miss')) return;
+      lb.querySelector('img').src = `assets/img/${n}.jpg`; lb.hidden = false;
+    };
+    [...dots.children].forEach((b, i) => { b.className = (i === k ? 'on ' : '') + (done.has(i) ? 'done' : ''); });
+    $('#xpbar').style.width = done.size / S.length * 100 + '%';
+    $('#xptxt').textContent = `${done.size}/${S.length} memories unlocked`;
+  }
+  function unlock(fr) {
+    done.add(k);
+    const r = fr.getBoundingClientRect();
+    confetti(110, r.left + r.width / 2, r.top + r.height / 2);
+    draw();
+    if (done.size === S.length) { $('#ach').hidden = false; setTimeout(() => confetti(300), 400); }
+  }
+  function go(i) { k = (i + S.length) % S.length; draw(); }
+  $('#sprev').onclick = () => go(k - 1);
+  $('#snext').onclick = () => go(k + 1);
+  let x0 = null; const sw = $('#slider');
+  sw.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+  sw.addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 50) go(k + (d < 0 ? 1 : -1)); });
+  draw();
+
   /* ---------- Lightbox ---------- */
-  const imgs = ['portrait-1', 'portrait-2', 'portrait-3', 'college', 'biryani', 'poster-1', 'poster-2'].map(n => `assets/img/${n}.jpg`);
-  let cur = 0; const lb = $('#lb');
-  const show = i => { cur = (i + imgs.length) % imgs.length; lb.querySelector('img').src = imgs[cur]; };
-  $$('.ph').forEach(p => p.onclick = () => { show(+p.dataset.i); lb.hidden = false; });
+  const lb = $('#lb');
   lb.querySelector('.x').onclick = () => lb.hidden = true;
-  lb.querySelector('.prev').onclick = e => { e.stopPropagation(); show(cur - 1); };
-  lb.querySelector('.next').onclick = e => { e.stopPropagation(); show(cur + 1); };
   lb.onclick = e => { if (e.target === lb) lb.hidden = true; };
   addEventListener('keydown', e => {
-    if (lb.hidden) return;
-    if (e.key === 'Escape') lb.hidden = true;
-    if (e.key === 'ArrowLeft') show(cur - 1);
-    if (e.key === 'ArrowRight') show(cur + 1);
+    if (!lb.hidden) { if (e.key === 'Escape') lb.hidden = true; return; }
+    if ($('#app').hidden || !$('#final').hidden) return;
+    if (e.key === 'ArrowLeft') go(k - 1);
+    if (e.key === 'ArrowRight') go(k + 1);
   });
 })();
